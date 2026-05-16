@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Iron Beast Fitness Gym</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0b0b0b;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+    width:8px;
+}
+::-webkit-scrollbar-thumb{
+    background:red;
+    border-radius:10px;
+}
+
+/* Navbar */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.8);
+    backdrop-filter:blur(10px);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:red;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:red;
+}
+
+/* Hero Section */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    background:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600') center/cover no-repeat;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:65px;
+    color:white;
+    margin-bottom:20px;
+    animation:fadeIn 2s ease;
+}
+
+.hero h1 span{
+    color:red;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 35px;
+    background:red;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+    box-shadow:0 0 20px red;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:white;
+    color:red;
+}
+
+/* Sections */
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:40px;
+    color:red;
+    margin-bottom:10px;
+}
+
+/* About */
+.about-content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.about-content img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about-text p{
+    line-height:1.8;
+    color:#ccc;
+}
+
+/* Cards */
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#151515;
+    padding:30px;
+    border-radius:20px;
+    transition:0.4s;
+    text-align:center;
+    border:1px solid #222;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(255,0,0,0.6);
+}
+
+.card h3{
+    margin:20px 0;
+    color:red;
+}
+
+/* Trainers */
+.trainer img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+/* Pricing */
+.price{
+    font-size:40px;
+    color:red;
+    margin:20px 0;
+}
+
+/* Gallery */
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery-grid img{
+    width:100%;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.05);
+}
+
+.lightbox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:80%;
+    border-radius:20px;
+}
+
+/* Testimonials */
+.testimonial-box{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    background:#151515;
+    padding:40px;
+    border-radius:20px;
+}
+
+.testimonial-box p{
+    color:#ccc;
+    margin-bottom:20px;
+}
+
+/* BMI */
+.bmi-container{
+    max-width:500px;
+    margin:auto;
+    background:#151515;
+    padding:40px;
+    border-radius:20px;
+}
+
+.bmi-container input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+.bmi-result{
+    margin-top:20px;
+    font-size:22px;
+    color:red;
+}
+
+/* Contact */
+.contact-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+.contact-form textarea{
+    resize:none;
+    height:150px;
+}
+
+iframe{
+    width:100%;
+    border:none;
+    border-radius:20px;
+    height:300px;
+}
+
+/* Footer */
+footer{
+    background:#000;
+    padding:30px;
+    text-align:center;
+    border-top:1px solid #222;
+}
+
+footer a{
+    color:red;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive */
+@media(max-width:768px){
+    nav{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">IRON BEAST</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#plans">Plans</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#bmi">BMI</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>BUILD YOUR <span>DREAM BODY</span></h1>
+        <p>Push your limits with professional trainers, premium equipment, and a motivating fitness environment.</p>
+        <a href="#plans" class="btn">Join Now</a>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <div class="section-title">
+        <h2>About Us</h2>
+    </div>
+
+    <div class="about-content">
+        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200" alt="Gym">
+
+        <div class="about-text">
+            <p>
+                Iron Beast Gym is designed for people who want to transform their body and lifestyle. 
+                Our gym provides world-class fitness equipment, certified trainers, personal guidance, 
+                and high-energy workout sessions to help you achieve your goals faster.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="section-title">
+        <h2>Services</h2>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Weight Training</h3>
+            <p>Advanced strength training programs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Cardio</h3>
+            <p>High-intensity cardio sessions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Personal Training</h3>
+            <p>One-on-one coaching for fast results.</p>
+        </div>
+
+        <div class="card">
+            <h3>Yoga</h3>
+            <p>Improve flexibility and mindfulness.</p>
+        </div>
+
+        <div class="card">
+            <h3>Nutrition Guidance</h3>
+            <p>Custom diet plans and nutrition tips.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Trainers -->
+<section id="trainers">
+    <div class="section-title">
+        <h2>Expert Trainers</h2>
+    </div>
+
+    <div class="card-grid">
+        <div class="card trainer">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1000">
+            <h3>Mike Tyson</h3>
+            <p>Strength Coach</p>
+        </div>
+
+        <div class="card trainer">
+            <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?q=80&w=1000">
+            <h3>Sarah Lee</h3>
+            <p>Yoga Expert</p>
+        </div>
+
+        <div class="card trainer">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1000">
+            <h3>David John</h3>
+            <p>Fitness Trainer</p>
+        </div>
+    </div>
+</section>
+
+<!-- Plans -->
+<section id="plans">
+    <div class="section-title">
+        <h2>Membership Plans</h2>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Basic</h3>
+            <div class="price">$19</div>
+            <p>Gym Access</p>
+            <p>Cardio Area</p>
+            <br>
+            <a href="#" class="btn">Choose</a>
+        </div>
+
+        <div class="card">
+            <h3>Standard</h3>
+            <div class="price">$39</div>
+            <p>All Equipment</p>
+            <p>Group Classes</p>
+            <br>
+            <a href="#" class="btn">Choose</a>
+        </div>
+
+        <div class="card">
+            <h3>Premium</h3>
+            <div class="price">$69</div>
+            <p>Personal Trainer</p>
+            <p>Nutrition Plan</p>
+            <br>
+            <a href="#" class="btn">Choose</a>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+    <div class="section-title">
+        <h2>Gallery</h2>
+    </div>
+
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200" onclick="openLightbox(this.src)">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200" onclick="openLightbox(this.src)">
+        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200" onclick="openLightbox(this.src)">
+        <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?q=80&w=1200" onclick="openLightbox(this.src)">
+    </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+</div>
+
+<!-- Testimonials -->
+<section id="testimonials">
+    <div class="section-title">
+        <h2>Testimonials</h2>
+    </div>
+
+    <div class="testimonial-box">
+        <p id="testimonial-text">
+            “Best gym experience ever! Amazing trainers and excellent atmosphere.”
+        </p>
+        <h3 id="testimonial-name">— Alex</h3>
+    </div>
+</section>
+
+<!-- BMI -->
+<section id="bmi">
+    <div class="section-title">
+        <h2>BMI Calculator</h2>
+    </div>
+
+    <div class="bmi-container">
+        <input type="number" id="height" placeholder="Height in cm">
+        <input type="number" id="weight" placeholder="Weight in kg">
+
+        <button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+
+        <div class="bmi-result" id="result"></div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-form">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea placeholder="Message"></textarea>
+
+            <button class="btn">Send Message</button>
+        </div>
+
+        <div>
+            <h3>Gym Address</h3>
+            <p>123 Fitness Street, New York</p>
+
+            <br>
+
+            <h3>Phone</h3>
+            <p>+1 234 567 890</p>
+
+            <br>
+
+            <h3>Email</h3>
+            <p>info@ironbeastgym.com</p>
+
+            <br>
+
+            <iframe 
+            src="https://maps.google.com/maps?q=new%20york&t=&z=13&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Iron Beast Gym. All Rights Reserved.</p>
+
+    <br>
+
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+</footer>
+
+<script>
+
+/* BMI Calculator */
+function calculateBMI(){
+
+    let height = document.getElementById('height').value / 100;
+    let weight = document.getElementById('weight').value;
+
+    if(height === "" || weight === ""){
+        document.getElementById('result').innerHTML = "Please enter values";
+        return;
+    }
+
+    let bmi = (weight / (height * height)).toFixed(1);
+
+    let status = "";
+
+    if(bmi < 18.5){
+        status = "Underweight";
+    }
+    else if(bmi < 24.9){
+        status = "Normal Weight";
+    }
+    else if(bmi < 29.9){
+        status = "Overweight";
+    }
+    else{
+        status = "Obese";
+    }
+
+    document.getElementById('result').innerHTML =
+    `Your BMI is ${bmi} (${status})`;
+}
+
+/* Lightbox */
+function openLightbox(src){
+    document.getElementById('lightbox').style.display = 'flex';
+    document.getElementById('lightbox-img').src = src;
+}
+
+function closeLightbox(){
+    document.getElementById('lightbox').style.display = 'none';
+}
+
+/* Testimonials Slider */
+const testimonials = [
+{
+text:"Best gym experience ever! Amazing trainers and excellent atmosphere.",
+name:"Alex"
+},
+{
+text:"I transformed my body in just 6 months with Iron Beast Gym.",
+name:"Sophia"
+},
+{
+text:"Professional trainers and premium equipment. Highly recommended!",
+name:"John"
+}
+];
+
+let index = 0;
+
+setInterval(()=>{
+    index = (index + 1) % testimonials.length;
+
+    document.getElementById('testimonial-text').innerText =
+    `"${testimonials[index].text}"`;
+
+    document.getElementById('testimonial-name').innerText =
+    `— ${testimonials[index].name}`;
+
+},3000);
+
+</script>
+
+</body>
+</html>
